@@ -2,11 +2,11 @@ from dataclasses import dataclass
 from functools import cached_property
 
 from corio import dns
-from hold import caching
-from hold.client import Upstreams
-from hold.constants import BLACKHOLE, LOOPBACK_HOST
-from hold.obs import logger
-from hold.transformer import KeyDNS, TransformerDNS
+from ahold import caching
+from ahold.client import Upstreams
+from ahold.constants import BLACKHOLE, LOOPBACK_HOST
+from ahold.obs import logger
+from ahold.transformer import KeyDNS, TransformerDNS
 
 Request, Response, Exchange = dns.dm.Request, dns.dm.Response, dns.dm.Exchange
 

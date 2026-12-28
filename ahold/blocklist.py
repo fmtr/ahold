@@ -7,11 +7,11 @@ from typing import TYPE_CHECKING
 from httpx_retries import Retry
 
 from corio import caching, https
-from hold.constants import BLACKHOLE
-from hold.obs import logger
+from ahold.constants import BLACKHOLE
+from ahold.obs import logger
 
 if TYPE_CHECKING:
-    from hold.transformer import KeyDNS
+    from ahold.transformer import KeyDNS
 
 
 class HTTPClientBlocklist(https.Client):

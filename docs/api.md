@@ -1,6 +1,6 @@
 # Control API
 
-`hold` launches an HTTP control API alongside the DNS server. The API listens
+`ahold` launches an HTTP control API alongside the DNS server. The API listens
 on `127.0.0.1:8004` by default (`9004` in development mode). Set `api.host`
 and `api.port` independently of the DNS settings. To use the interactive docs,
 open `/` at the configured API address, for example `http://127.0.0.1:8004/`. The following endpoints accept `POST` requests:

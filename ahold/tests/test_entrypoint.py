@@ -4,9 +4,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from hold import settings
-from hold.entrypoint import main
-from hold.paths import paths
+from ahold import settings
+from ahold.entrypoint import main
+from ahold.paths import paths
 
 
 @pytest.fixture

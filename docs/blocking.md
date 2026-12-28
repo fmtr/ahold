@@ -1,11 +1,11 @@
 # Blocking
 
-`hold` can block names explicitly with rewrite rules or from a downloaded
+`ahold` can block names explicitly with rewrite rules or from a downloaded
 blocklist. A blocked query receives an `NXDOMAIN` response.
 
 ## Blocklists
 
-`hold` supports DNS Response Policy Zone (RPZ) blocklists served over HTTP or
+`ahold` supports DNS Response Policy Zone (RPZ) blocklists served over HTTP or
 HTTPS. Each usable line must contain exactly three whitespace-separated fields,
 such as:
 
@@ -37,9 +37,9 @@ your network.
 ## How upstream answers are checked
 
 Blocking is not limited to the name in the original question. After an upstream
-resolver replies, `hold` examines every record set in the response's answer
+resolver replies, `ahold` examines every record set in the response's answer
 chain. If any individual answer matches the blocklist—or is recursively
-rewritten to `BLACKHOLE`—`hold` blocks the whole response and returns `NXDOMAIN`.
+rewritten to `BLACKHOLE`—`ahold` blocks the whole response and returns `NXDOMAIN`.
 
 For example, both the requested name and final host might be acceptable while a
 blocked tracker appears only in the middle of the CNAME chain:

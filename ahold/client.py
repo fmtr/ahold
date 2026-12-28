@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 from corio import dns, patterns
-from hold.transformer import KeyDNS, RuleUpstream
+from ahold.transformer import KeyDNS, RuleUpstream
 
 
 @dataclass

@@ -4,10 +4,10 @@ from typing import Self
 
 from corio import dns, patterns as patterns_corio
 from corio.dns.client import Plain
-from hold import patterns
-from hold.blocklist import BlockList
-from hold.constants import ANSWER_PRE_TTL
-from hold.obs import logger
+from ahold import patterns
+from ahold.blocklist import BlockList
+from ahold.constants import ANSWER_PRE_TTL
+from ahold.obs import logger
 
 
 @dataclass

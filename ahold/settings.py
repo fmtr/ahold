@@ -4,9 +4,9 @@ from functools import cached_property
 import corio
 from corio import caching, sets, Path
 
-from hold.constants import LOOPBACK_HOST
-from hold.paths import paths
-from hold.proxy import AdBlockDoHProxy
+from ahold.constants import LOOPBACK_HOST
+from ahold.paths import paths
+from ahold.proxy import AdBlockDoHProxy
 
 
 @dataclass(frozen=True)
@@ -24,7 +24,7 @@ class APISettings:
 class Settings(sets.Base, cli_parse_args=True):
     """
 
-    Runtime settings for the hold DNS service and its control API.
+    Runtime settings for the ahold DNS service and its control API.
 
     """
 
@@ -54,7 +54,7 @@ class Settings(sets.Base, cli_parse_args=True):
 
         from corio import debug
         debug.trace()
-        from hold.obs import logger
+        from ahold.obs import logger
 
         self.server.rewriter.blocklist.disk = self.disk
 
@@ -62,7 +62,7 @@ class Settings(sets.Base, cli_parse_args=True):
         logger.debug(f'{paths.settings.exists()=} {str(paths.settings)=}')
 
         logger.info(f'Launching server...')
-        from hold.api import DnsApi
+        from ahold.api import DnsApi
 
         try:
             await DnsApi(self).start()

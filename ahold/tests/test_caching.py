@@ -4,7 +4,7 @@ import pytest
 from dns import message, rcode, rrset
 
 from corio.dns.dm import Response
-from hold.caching import CacheDNS
+from ahold.caching import CacheDNS
 
 
 @pytest.mark.parametrize('short_ttl', [0, 1, 7])

@@ -1,10 +1,10 @@
 # Settings
 
-`hold` reads YAML configuration from the path passed with `--config`. Using an
+`ahold` reads YAML configuration from the path passed with `--config`. Using an
 explicit path makes service deployments predictable:
 
 ```console
-hold --config /etc/hold/settings.yaml
+ahold --config /etc/ahold/settings.yaml
 ```
 
 The complete starter configuration is embedded below.
@@ -36,9 +36,9 @@ docs/settings.example.yaml
 Rules and upstreams are selected by full regular-expression matches, so literal
 dots must be escaped as `\.`. DNS names are represented with their final dot.
 
-`hold` also accepts settings through command-line arguments and environment
-variables. Nested environment keys use `__` and the package prefix is `HOLD__`;
-for example, `HOLD__SERVER__PORT=5353`. YAML is recommended for rule sets because
+`ahold` also accepts settings through command-line arguments and environment
+variables. Nested environment keys use `__` and the package prefix is `AHOLD__`;
+for example, `AHOLD__SERVER__PORT=5353`. YAML is recommended for rule sets because
 the nested structures remain readable.
 
 Command-line values take precedence over the settings file. Complex sections
@@ -46,7 +46,7 @@ such as `server` are passed as JSON and merged with their YAML values, so you ca
 temporarily change only the DNS port:
 
 ```console
-hold --config ./settings.yaml --server '{"port":5353}'
+ahold --config ./settings.yaml --server '{"port":5353}'
 ```
 
 ## Running on port 53
@@ -62,7 +62,7 @@ sudo sysctl -w net.ipv4.ip_unprivileged_port_start=53
 This is a system-wide change: unprivileged processes will be able to bind any
 otherwise-available port from 53 upward. If that trade-off is unsuitable, grant
 the service a narrowly scoped bind capability through your service manager.
-Running `sudo hold ...` is also possible, but running the entire DNS service as
+Running `sudo ahold ...` is also possible, but running the entire DNS service as
 root is not recommended.
 
 The [Control API](api.md) is launched alongside DNS and provides endpoints to

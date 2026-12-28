@@ -9,22 +9,20 @@ network.
 
 ## Run
 
-`hold` requires Python 3.14 or newer. Until it is available from PyPI, use the
-[GitHub repository](https://github.com/fmtr/hold). With
-[uv](https://docs.astral.sh/uv/), installation and launch from the repository is
-a single command:
+`ahold` requires Python 3.14 or newer. Install from PyPI with
+[uv](https://docs.astral.sh/uv/):
 
 ```console
-uvx --no-sources --from "git+https://github.com/fmtr/hold.git" hold --config ./settings.yaml
+uvx ahold --config ./settings.yaml
 ```
 
-`hold` listens for DNS queries on `server.host` and `server.port`. DNS uses port
+`ahold` listens for DNS queries on `server.host` and `server.port`. DNS uses port
 53 by default, which normally requires additional privileges. See
 [Running on port 53](settings.md#running-on-port-53), or override the configured
 port for an initial test. The `--server` value is merged over the YAML settings:
 
 ```console
-uvx --no-sources --from "git+https://github.com/fmtr/hold.git" hold --config ./settings.yaml --server '{"port":5353}'
+uvx ahold --config ./settings.yaml --server '{"port":5353}'
 ```
 
 Query it with `dig`:
@@ -34,8 +32,8 @@ dig @127.0.0.1 -p 5353 api.service A
 ```
 
 To serve other devices, set `server.host` to this machine's LAN IP and restart
-`hold`. Point those devices at that IP for DNS. Leave `api.host` at its default
-to keep the control API local. Binding directly to port 53 and installing `hold` as a service are
+`ahold`. Point those devices at that IP for DNS. Leave `api.host` at its default
+to keep the control API local. Binding directly to port 53 and installing `ahold` as a service are
 host-specific deployment tasks.
 
 ## Next steps

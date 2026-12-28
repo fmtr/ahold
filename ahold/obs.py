@@ -1,5 +1,5 @@
 from corio import debug, logs
-from hold.paths import paths
+from ahold.paths import paths
 
 debug.trace()
 

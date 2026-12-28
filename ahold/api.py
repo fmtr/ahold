@@ -6,11 +6,11 @@ from typing import Callable, TYPE_CHECKING
 
 from corio import api, env
 from corio.constants import Constants
-from hold.obs import logger
-from hold.paths import paths
+from ahold.obs import logger
+from ahold.paths import paths
 
 if TYPE_CHECKING:
-    from hold.settings import Settings
+    from ahold.settings import Settings
 
 
 class DnsApi(api.Base):

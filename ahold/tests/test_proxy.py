@@ -5,11 +5,11 @@ import dns
 import pytest
 
 from corio.dns.dm import Exchange, Response
-from hold.blocklist import BlockList
-from hold.caching import CacheDNS
-from hold.constants import BLACKHOLE
-from hold.proxy import AdBlockDoHProxy
-from hold.transformer import KeyDNS, RuleDNS, TransformerDNS
+from ahold.blocklist import BlockList
+from ahold.caching import CacheDNS
+from ahold.constants import BLACKHOLE
+from ahold.proxy import AdBlockDoHProxy
+from ahold.transformer import KeyDNS, RuleDNS, TransformerDNS
 
 
 def make_exchange(name="hello.test.", record_type="A"):

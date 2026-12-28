@@ -13,7 +13,7 @@ is_client = false
 services = []
 editables = ["corio"]
 keywords = ["dns", "ad blocking", "home lab", "rewrite", "dns over https"]
-is_pypi = false
+is_pypi = true
 is_dockerhub = false
 
 [tool.corio.metadata.setup]
@@ -26,11 +26,11 @@ include-package-data = false
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["hold*"]
+include = ["ahold*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-hold = ["pyproject.package.toml", "**/assets/**"]
+ahold = ["pyproject.package.toml", "**/assets/**"]
 
 [tool.uv.sources.corio]
 path = "../corio"
@@ -44,23 +44,23 @@ requires = ["tox>=4.22", "tox-uv>=1"]
 env_list = ["prod"]
 
 [tool.tox.env.dev]
-description = "Run hold tests."
+description = "Run ahold tests."
 deps = ["-e ../corio[api,caching,debug,dns,http,patterns,sets,test,yaml]"]
-commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["hold/tests"], extend = true}]]
+commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["ahold/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 skip_install = true
 
 [tool.tox.env.prod]
-description = "Run hold tests."
+description = "Run ahold tests."
 deps = ["corio[test]~=2.21.13"]
-commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["hold/tests"], extend = true}]]
+commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["ahold/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "function"
 
 [project]
-name = "hold"
+name = "ahold"
 version = "0.1.8"
 description = "A small, rule-driven DNS server for home labs"
 readme = "README.md"
@@ -77,10 +77,10 @@ name = "Frontmatter AI"
 email = "innovative.fowler@mask.pro.fmtr.dev"
 
 [project.urls]
-Homepage = "https://github.com/fmtr/hold"
-Documentation = "https://fmtr.github.io/hold"
-Repository = "https://github.com/fmtr/hold"
-Issues = "https://github.com/fmtr/hold/issues"
+Homepage = "https://github.com/fmtr/ahold"
+Documentation = "https://fmtr.github.io/ahold"
+Repository = "https://github.com/fmtr/ahold"
+Issues = "https://github.com/fmtr/ahold/issues"
 
 [project.scripts]
-hold = "hold.entrypoint:main"
+ahold = "ahold.entrypoint:main"

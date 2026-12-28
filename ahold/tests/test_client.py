@@ -4,8 +4,8 @@ import pytest
 from dns import message, rrset
 
 from corio.dns.dm import Exchange
-from hold.client import Upstreams
-from hold.transformer import KeyDNS, RuleUpstream
+from ahold.client import Upstreams
+from ahold.transformer import KeyDNS, RuleUpstream
 
 
 @pytest.mark.asyncio

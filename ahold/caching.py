@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Hashable
 
 from corio import caching
-from hold.obs import logger
+from ahold.obs import logger
 
 if TYPE_CHECKING:
     from corio.dns.dm import Response

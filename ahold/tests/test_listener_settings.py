@@ -4,9 +4,9 @@ from unittest.mock import Mock
 import pytest
 
 from corio import Path, debug
-from hold.api import DnsApi
-from hold.settings import Settings
-from hold.transformer import KeyDNS
+from ahold.api import DnsApi
+from ahold.settings import Settings
+from ahold.transformer import KeyDNS
 
 
 @pytest.mark.asyncio
@@ -29,7 +29,7 @@ async def test_listeners_from_yaml(tmp_path, monkeypatch, dns_host, api_settings
         config['api'] = api_settings
     path = Path(tmp_path / 'listeners.yaml')
     path.write_data(config)
-    monkeypatch.setattr(sys, 'argv', ['hold', '--config', str(path)])
+    monkeypatch.setattr(sys, 'argv', ['ahold', '--config', str(path)])
 
     listeners = []
 
@@ -63,7 +63,7 @@ async def test_cli_port_override_preserves_other_settings_and_wires_blocklist_di
             },
         },
     })
-    monkeypatch.setattr(sys, 'argv', ['hold', '--config', str(path), '--server', '{"port":5353}'])
+    monkeypatch.setattr(sys, 'argv', ['ahold', '--config', str(path), '--server', '{"port":5353}'])
     monkeypatch.setattr(debug, 'trace', Mock())
     settings = Settings()
 

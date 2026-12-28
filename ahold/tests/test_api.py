@@ -10,11 +10,11 @@ from dns import message, rcode, rrset
 from corio import Path
 from corio.caching import Disk
 from corio.dns.dm import Exchange, Response
-from hold.api import DnsApi, RefreshBlocklist, ToggleBlocking
-from hold.blocklist import BlockList
-from hold.proxy import AdBlockDoHProxy
-from hold.settings import APISettings
-from hold.transformer import TransformerDNS
+from ahold.api import DnsApi, RefreshBlocklist, ToggleBlocking
+from ahold.blocklist import BlockList
+from ahold.proxy import AdBlockDoHProxy
+from ahold.settings import APISettings
+from ahold.transformer import TransformerDNS
 
 
 @pytest.mark.asyncio

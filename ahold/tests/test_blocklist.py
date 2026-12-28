@@ -8,10 +8,10 @@ import pytest
 
 from corio import Path, caching, https
 from corio.caching import Disk
-from hold.blocklist import BlockList, HTTPClientBlocklist
-from hold.constants import BLACKHOLE
-from hold.paths import paths
-from hold.transformer import KeyDNS, RuleDNS, TransformerDNS
+from ahold.blocklist import BlockList, HTTPClientBlocklist
+from ahold.constants import BLACKHOLE
+from ahold.paths import paths
+from ahold.transformer import KeyDNS, RuleDNS, TransformerDNS
 
 
 def test_blocklist_cache_key_includes_url_and_limit(tmp_path):

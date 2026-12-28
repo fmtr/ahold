@@ -2,9 +2,9 @@ import pytest
 from dns import message, rdataclass, rdatatype
 
 from corio.patterns import RewriteCircularLoopError
-from hold.blocklist import BlockList
-from hold.constants import ANSWER_PRE_TTL, BLACKHOLE
-from hold.transformer import KeyDNS, RuleDNS, TransformerDNS
+from ahold.blocklist import BlockList
+from ahold.constants import ANSWER_PRE_TTL, BLACKHOLE
+from ahold.transformer import KeyDNS, RuleDNS, TransformerDNS
 
 
 @pytest.mark.parametrize(('name', 'records', 'expected'), [

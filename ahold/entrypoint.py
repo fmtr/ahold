@@ -1,10 +1,10 @@
 def main():
     """
 
-    Launch the hold DNS service from the parsed settings.
+    Launch the ahold DNS service from the parsed settings.
 
     """
-    from hold.settings import Settings
+    from ahold.settings import Settings
 
     return Settings.instance.launch()
 
