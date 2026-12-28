@@ -52,7 +52,7 @@ skip_install = true
 
 [tool.tox.env.prod]
 description = "Run ahold tests."
-deps = ["corio[test]~=2.21.13"]
+deps = ["corio[test]~=2.22.6"]
 commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["ahold/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
@@ -67,10 +67,10 @@ readme = "README.md"
 license = "Apache-2.0"
 keywords = ["dns", "ad blocking", "home lab", "rewrite", "dns over https"]
 requires-python = ">=3.14"
-dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.21.13"]
+dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.22.6"]
 
 [project.optional-dependencies]
-test = ["corio[test]~=2.21.13"]
+test = ["corio[test]~=2.22.6"]
 
 [[project.authors]]
 name = "Frontmatter AI"
