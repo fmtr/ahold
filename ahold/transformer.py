@@ -2,8 +2,9 @@ from dataclasses import dataclass
 from functools import cached_property
 from typing import Self
 
-from corio import dns, patterns as patterns_corio
-from corio.dns.client import Plain
+from ahold import dns
+from corio import patterns as patterns_corio
+from ahold.dns.client import Plain
 from ahold import patterns
 from ahold.blocklist import BlockList
 from ahold.constants import ANSWER_PRE_TTL

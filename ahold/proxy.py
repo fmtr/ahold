@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from functools import cached_property
 
-from corio import dns
+from ahold import dns
 from ahold import caching
 from ahold.client import Upstreams
 from ahold.constants import BLACKHOLE, LOOPBACK_HOST

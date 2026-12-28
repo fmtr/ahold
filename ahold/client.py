@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
-from corio import dns, patterns
+from ahold import dns
+from corio import patterns
 from ahold.transformer import KeyDNS, RuleUpstream
 
 

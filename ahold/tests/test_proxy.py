@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 import dns
 import pytest
 
-from corio.dns.dm import Exchange, Response
+from ahold.dns.dm import Exchange, Response
 from ahold.blocklist import BlockList
 from ahold.caching import CacheDNS
 from ahold.constants import BLACKHOLE

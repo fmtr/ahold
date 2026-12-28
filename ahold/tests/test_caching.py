@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import pytest
 from dns import message, rcode, rrset
 
-from corio.dns.dm import Response
+from ahold.dns.dm import Response
 from ahold.caching import CacheDNS
 
 

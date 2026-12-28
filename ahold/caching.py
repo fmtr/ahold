@@ -7,7 +7,7 @@ from corio import caching
 from ahold.obs import logger
 
 if TYPE_CHECKING:
-    from corio.dns.dm import Response
+    from ahold.dns.dm import Response
 
 
 class CacheDNS(caching.TLRU):

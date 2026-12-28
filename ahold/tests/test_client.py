@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock, Mock, sentinel
 import pytest
 from dns import message, rrset
 
-from corio.dns.dm import Exchange
+from ahold.dns.dm import Exchange
 from ahold.client import Upstreams
 from ahold.transformer import KeyDNS, RuleUpstream
 

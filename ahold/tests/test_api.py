@@ -9,7 +9,7 @@ from dns import message, rcode, rrset
 
 from corio import Path
 from corio.caching import Disk
-from corio.dns.dm import Exchange, Response
+from ahold.dns.dm import Exchange, Response
 from ahold.api import DnsApi, RefreshBlocklist, ToggleBlocking
 from ahold.blocklist import BlockList
 from ahold.proxy import AdBlockDoHProxy
