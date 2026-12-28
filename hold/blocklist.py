@@ -1,17 +1,30 @@
+from __future__ import annotations
+
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import cached_property
+from typing import TYPE_CHECKING
 from httpx_retries import Retry
 
 from corio import caching, https
 from hold.constants import BLACKHOLE
 from hold.obs import logger
 
+if TYPE_CHECKING:
+    from hold.transformer import KeyDNS
+
 
 class HTTPClientBlocklist(https.Client):
+    """
+
+    HTTP client used to download blocklists, with a short timeout and one retry.
+
+    """
+
     TIMEOUT = 5
 
     @cached_property
-    def retry(self):
+    def retry(self) -> Retry:
         return Retry(
             total=1,
             allowed_methods={'GET'},
@@ -23,6 +36,12 @@ class HTTPClientBlocklist(https.Client):
 
 @dataclass
 class BlockList:
+    """
+
+    Downloaded set of blocked domains, optionally cached on disk.
+
+    """
+
     SPECIALS = ('$', '@', '*', ';')
     CLIENT = HTTPClientBlocklist()
     RECORDS = frozenset({'A', 'AAAA', 'CNAME'})
@@ -39,10 +58,15 @@ class BlockList:
     )
 
     @cached_property
-    def download(self):
+    def download(self) -> Callable[[str, int], list[str]]:
+        """
+
+        Cached, instrumented download of the blocklist domains.
+
+        """
         @self.disk.memoize()
         @logger.instrument('Downloading blocklist...')
-        def download(url: str, limit: int):
+        def download(url: str, limit: int) -> list[str]:
             response = self.CLIENT.get(url)
             response.raise_for_status()
             return self.get_domains(response.text, limit)
@@ -50,7 +74,12 @@ class BlockList:
         return download
 
     @logger.instrument('Extracting domains...')
-    def get_domains(self, text: str, limit: int):
+    def get_domains(self, text: str, limit: int) -> list[str]:
+        """
+
+        Extract blocked domain names from policy rows, ignoring comments and records.
+
+        """
         domains = []
         for line in text.splitlines():
             line = line.strip()
@@ -75,12 +104,22 @@ class BlockList:
         return domains
 
     @logger.instrument('Refreshing blocklist...')
-    def refresh(self):
+    def refresh(self) -> frozenset[str]:
+        """
+
+        Download the blocklist and replace the in-memory domain set.
+
+        """
         domains = self.download(self.url, self.limit)
         self.domains = frozenset(domain.lower() for domain in domains)
         return self.domains
 
-    def matches(self, key) -> bool:
+    def matches(self, key: KeyDNS) -> bool:
+        """
+
+        Check the key against the blocklist and each of its parent domains.
+
+        """
         if key.records not in self.RECORDS:
             return False
 
@@ -94,14 +133,24 @@ class BlockList:
             if character == '.' and index + 1 < len(name)
         )
 
-    def get(self, key):
+    def get(self, key: KeyDNS) -> KeyDNS | str:
+        """
+
+        Return the blackhole target when blocked, else the unchanged key.
+
+        """
         if self.matches(key):
             return self.target
 
         return key
 
     @logger.instrument('Clearing cache...')
-    def reset(self):
+    def reset(self) -> None:
+        """
+
+        Drop the cached download so the next refresh re-fetches the blocklist.
+
+        """
         key = self.download.__cache_key__(self.url, self.limit)
         if key in self.disk:
             del self.disk[key]

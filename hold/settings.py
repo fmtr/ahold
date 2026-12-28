@@ -11,27 +11,50 @@ from hold.proxy import AdBlockDoHProxy
 
 @dataclass(frozen=True)
 class APISettings:
+    """
+
+    Bind settings for the control API.
+
+    """
+
     host: str = LOOPBACK_HOST
     port: int | None = None
 
 
-class Settings(sets.Base,cli_parse_args=True):
+class Settings(sets.Base, cli_parse_args=True):
+    """
+
+    Runtime settings for the hold DNS service and its control API.
+
+    """
+
     paths = paths
-    cache: Path|None=paths.cache
+    cache: Path | None = paths.cache
     server: AdBlockDoHProxy
     api: APISettings = APISettings()
 
     @cached_property
-    def disk(self):
+    def disk(self) -> caching.Disk:
+        """
+
+        Disk cache used to persist the blocklist.
+
+        """
+
         return caching.Disk(self.cache)
 
-    async def run(self):
+    async def run(self) -> None:
+        """
+
+        Start the service and attach the disk cache to the blocklist.
+
+        """
+
         await super().run()
 
         from corio import debug
         debug.trace()
         from hold.obs import logger
-        from hold.paths import paths
 
         self.server.rewriter.blocklist.disk = self.disk
 

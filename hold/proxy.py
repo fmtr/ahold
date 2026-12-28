@@ -13,28 +13,33 @@ Request, Response, Exchange = dns.dm.Request, dns.dm.Response, dns.dm.Exchange
 
 @dataclass(kw_only=True, eq=False)
 class AdBlockDoHProxy(dns.proxy.Proxy):
+    """
+
+    DNS-over-HTTPS proxy that rewrites and blocks questions before upstream resolution.
+
+    """
+
     host: str = LOOPBACK_HOST
     rewriter: TransformerDNS
     client: Upstreams | dns.client.HTTP
     is_block_enabled: bool = True
 
     @cached_property
-    def cache(self):
+    def cache(self) -> caching.CacheDNS:
         """
 
-        Overridable cache.
+        Response cache used for DNS exchanges, overridable by subclasses.
 
         """
         cache = caching.CacheDNS(maxsize=1_024, desc='DNS Request')
         return cache
 
-    def block(self, exchange: Exchange, key: KeyDNS):
+    def block(self, exchange: Exchange, key: KeyDNS) -> None:
         """
 
-        Remove any existing answers, set NXDOMAIN and complete
+        Replace the response with NXDOMAIN and mark the exchange complete.
 
         """
-
         logger.warning(f'Request blocked: {key.name} {self.is_block_enabled=}')
         if not self.is_block_enabled:
             return
@@ -45,11 +50,11 @@ class AdBlockDoHProxy(dns.proxy.Proxy):
         exchange.response.blocked_by = key.name
 
 
-    def process_question(self, exchange: Exchange):
+    def process_question(self, exchange: Exchange) -> None:
         """
 
-        Check whether the question rewrites to a Blackhole.
-        Otherwise, add the rewrite to the currest response.
+        Check whether the question rewrites to a blackhole; otherwise add the
+        rewrite to the current response.
 
         """
         key_in = KeyDNS.from_exchange(exchange)
@@ -70,18 +75,15 @@ class AdBlockDoHProxy(dns.proxy.Proxy):
             if key_out.records != 'CNAME':
                 self.finalize(exchange)
 
-        return
-
-    def process_upstream(self, exchange: Exchange):
+    def process_upstream(self, exchange: Exchange) -> None:
         """
 
-        This is a bit awkward as we'd ideally transform each upstream answer.
-        That would break the chain though, so we can't.
-        Instead, just check whether any answer transforms to a Blackhole, blocking if so.
+        Block the exchange if any upstream answer transforms to a blackhole.
+        Transforming each answer individually would break the chain, so only
+        the whole chain is checked.
 
         """
-
-        logger.info(f'Examining answer chain...')
+        logger.info('Examining answer chain...')
         for rrset in exchange.response.message.answer:
             key = KeyDNS.from_rrset(rrset)
             output = self.rewriter.get(key)
@@ -90,19 +92,12 @@ class AdBlockDoHProxy(dns.proxy.Proxy):
                 if exchange.is_complete:
                     return
 
-        return
-
-    def finalize(self, exchange: Exchange):
+    def finalize(self, exchange: Exchange) -> None:
         """
 
-        If we have additional answers to prepend to the exchange (e.g. from rewrites) then add them.
+        Prepend rewrite answers and restore the question before completing.
 
         """
-
         exchange.response.message.answer = exchange.answers_pre + exchange.response.message.answer
         exchange.response.message.question = exchange.request.message.question
         super().finalize(exchange)
-
-
-if __name__ == '__main__':
-    ...

@@ -25,7 +25,7 @@ class KeyDNS(patterns_corio.Key):
     def from_rrset(cls, rrset: dns.dns.rrset.RRset) -> Self:
         """
 
-        From RRSet
+        Build a transform key from a question or answer RRSet.
 
         """
         records = rrset.rdtype.to_text(rrset.rdtype)
@@ -34,11 +34,16 @@ class KeyDNS(patterns_corio.Key):
 
     @classmethod
     def from_exchange(cls, exchange: dns.dm.Exchange) -> Self:
+        """
+
+        Build a transform key from the exchange question.
+
+        """
         rrset = exchange.question_last
         self = cls.from_rrset(rrset)
         return self
 
-    def to_rrset(self, name) -> dns.dns.rrset.RRset:
+    def to_rrset(self, name: dns.name.Name) -> dns.dns.rrset.RRset:
         """
 
         Create an RRSet mapping a source name to this key's name via this key's record.
@@ -57,18 +62,36 @@ class KeyDNS(patterns_corio.Key):
 
 @dataclass
 class RuleDNS(patterns_corio.Item):
+    """
+
+    Rewrite rule matching a DNS key and replacing it with another.
+
+    """
+
     source: KeyDNS
     target: KeyDNS | str
 
 
 @dataclass
 class RuleUpstream(RuleDNS):
+    """
+
+    Rule sending matching questions to a specific upstream resolver.
+
+    """
+
     source: KeyDNS
     target: Plain
 
 
 @dataclass
 class TransformerDNS(patterns_corio.Transformer):
+    """
+
+    Apply DNS rewrite rules and blocklist matches to a question.
+
+    """
+
     items: list[RuleDNS]
     blocklist: BlockList
 
@@ -91,12 +114,22 @@ class TransformerDNS(patterns_corio.Transformer):
         return pattern
 
     def get_default(self, key: KeyDNS) -> KeyDNS | str:
+        """
+
+        Leave the key unchanged when no default rewrite is configured.
+
+        """
         if self.default is None:
             return key
 
         return super().get_default(key)
 
-    def refresh_blocklist(self, *, clear=False):
+    def refresh_blocklist(self, *, clear: bool = False) -> int:
+        """
+
+        Reload the blocklist, returning the number of domains loaded.
+
+        """
         if clear:
             self.blocklist.reset()
 
@@ -109,7 +142,12 @@ class TransformerDNS(patterns_corio.Transformer):
         logger.info(f'Blocklist loaded: {len(domains)=}')
         return len(domains)
 
-    def get_one(self, key: KeyDNS):
+    def get_one(self, key: KeyDNS) -> KeyDNS | str:
+        """
+
+        Apply the blocklist before any configured rewrite for the key.
+
+        """
         value = self.blocklist.get(key)
         if value is not key:
             return value

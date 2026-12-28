@@ -1,17 +1,23 @@
-from datetime import timedelta
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+from typing import TYPE_CHECKING, Hashable
 
 from corio import caching
 from hold.obs import logger
+
+if TYPE_CHECKING:
+    from corio.dns.dm import Response
 
 
 class CacheDNS(caching.TLRU):
     """
 
-    Subclass to include logging and simplify global TTU
+    Subclass to include logging and simplify global TTU.
 
     """
 
-    def get_ttu(self, key, response, now) -> float | timedelta:
+    def get_ttu(self, key: Hashable, response: Response, now: datetime) -> float | timedelta:
         """
 
         Select the minimum TTL of all answers in the response

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from functools import cached_property
-from typing import TYPE_CHECKING
+from typing import Callable, TYPE_CHECKING
 
 from corio import api, env
 from corio.constants import Constants
@@ -14,34 +14,59 @@ if TYPE_CHECKING:
 
 
 class DnsApi(api.Base):
+    """
+
+    Control API exposing the DNS server's cache and blocklist operations.
+
+    """
+
     TITLE = f'{paths.name} control API'
     URL_DOCS = '/'
     PORT = api.Base.PORT + paths.metadata.port + (1000*int(env.IS_DEV))
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings) -> None:
         super().__init__(host=settings.api.host, port=settings.api.port)
         self.dns_server = settings.server
 
     @cached_property
-    def ENDPOINTS(self):
+    def ENDPOINTS(self) -> list[type[api.endpoint.Base]]:
         """
 
         DNS API endpoint classes.
 
         """
+
         return [CacheClear, ToggleBlocking, RefreshBlocklist]
 
-    async def launch(self):
+    async def launch(self) -> None:
+        """
+
+        Serve the FastAPI application.
+
+        """
+
         logger.info(self.message)
         await self.server.serve()
 
     async def load_blocklist(self) -> int:
-        """Load the cached blocklist only after DNS is available for cold starts."""
+        """
+
+        Load the cached blocklist only after DNS is available for cold starts.
+
+        """
+
         await self.dns_server.wait_started()
-        with logger.span(f'Loading blocklist...'):
+        with logger.span('Loading blocklist...'):
             return await asyncio.to_thread(self.dns_server.rewriter.refresh_blocklist)
 
-    async def start(self):
+    async def start(self) -> None:
+        """
+
+        Run the API, the DNS server, and the blocklist load together.
+
+        """
+
+
         await asyncio.gather(
             self.launch(),
             self.dns_server.start(),
@@ -50,8 +75,20 @@ class DnsApi(api.Base):
 
 
 class PostEndpoint(api.endpoint.API):
+    """
+
+    HTTP endpoint registered with a POST route.
+
+    """
+
     @property
-    def method(self):
+    def method(self) -> Callable:
+        """
+
+        FastAPI POST decorator used to register this HTTP endpoint.
+
+        """
+
         return self.api.app.post
 
 
@@ -66,7 +103,7 @@ class CacheClear(PostEndpoint):
     TAGS = 'cache'
 
     async def run(self) -> int:
-        with logger.span(f'Clearing cache...'):
+        with logger.span('Clearing cache...'):
             length = len(self.api.dns_server.cache.keys())
             self.api.dns_server.cache.clear()
 
@@ -104,7 +141,7 @@ class RefreshBlocklist(PostEndpoint):
     TAGS = 'blocking'
 
     async def run(self) -> int:
-        with logger.span(f'Refreshing blocklist...'):
+        with logger.span('Refreshing blocklist...'):
             length = await asyncio.to_thread(
                 self.api.dns_server.rewriter.refresh_blocklist,
                 clear=True,
