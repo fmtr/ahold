@@ -45,7 +45,7 @@ env_list = ["prod"]
 
 [tool.tox.env.dev]
 description = "Run ahold tests."
-deps = ["-e ../corio[api,caching,debug,dns,http,patterns,sets,test,yaml]"]
+deps = ["-e ../corio[api,caching,debug,http,patterns,sets,test,yaml]", "dnspython[doh]>=2.9.2"]
 commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["ahold/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 skip_install = true
@@ -67,7 +67,7 @@ readme = "README.md"
 license = "Apache-2.0"
 keywords = ["dns", "ad blocking", "home lab", "rewrite", "dns over https"]
 requires-python = ">=3.14"
-dependencies = ["corio[api,caching,debug,dns,http,patterns,sets,yaml]~=2.22.6"]
+dependencies = ["corio[api,caching,debug,http,patterns,sets,yaml]~=2.22.6", "dnspython[doh]>=2.9.2"]
 
 [project.optional-dependencies]
 test = ["corio[test]~=2.22.6"]
